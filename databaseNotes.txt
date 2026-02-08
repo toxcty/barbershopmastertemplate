@@ -1,0 +1,36 @@
+Database creation prompt:
+
+Act as a Senior Database Architect specializing in PostgreSQL and Supabase. I need you to design a scalable, multi-tenant database schema for a SaaS platform that generates personal websites for Barbers and Barbershops.
+
+Context: Multiple users (barbers) will use this application. All data will reside in a single shared database, but each user must only be able to modify their own data. Public website visitors must be able to read data for specific shops.
+
+Requirements:
+
+Architecture: Use a "Shared Database, Shared Schema" approach with Row Level Security (RLS) for isolation.
+
+Tech Stack: PostgreSQL (Supabase compatible).
+
+Tables Required:
+
+profiles: (Extends auth.users). Stores shop name, slug (unique URL), theme colors, contact info (phone, address, coords), and avatar.
+
+services: Stores individual service items (name, price, duration, description). Linked to profiles.
+
+portfolio_items: Stores image URLs and captions for the gallery. Linked to profiles.
+
+testimonials: Stores client reviews (name, rating, text). Linked to profiles.
+
+Security (RLS) Rules:
+
+Read (SELECT): Publicly accessible (anyone can view a barber's profile/services).
+
+Write (INSERT/UPDATE/DELETE): Strictly restricted to the record owner. The user_id column must match auth.uid().
+
+Data Integrity: Use UUIDs for Primary Keys. Set up proper Foreign Key constraints with ON DELETE CASCADE (if a barber deletes their account, their services should also be deleted).
+
+Output: Provide the complete SQL script to create these tables, indexes, and the necessary RLS policies to enforce the security model described above.
+
+
+
+-- Supabase config -- 
+database password: mSB3OEIgR5q9Rewx
